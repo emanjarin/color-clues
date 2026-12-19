@@ -1,0 +1,13 @@
+key.jks
+key.pass
+materials/
+build/
+gen/
+obj/
+data/raw/
+test/*.y4m
+test/out/
+__pycache__/
+dist/
+CLAUDE.local.md
+CLAUDE.md

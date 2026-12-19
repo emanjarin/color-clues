@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Color Clues</title>
+<meta name="description" content="Point your camera and highlight the colors you mix up.">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<video id="v" playsinline muted autoplay></video>
+<canvas id="c" aria-label="Camera view. Tap to pause."></canvas>
+
+<div id="cam">
+  <div id="top" role="status"></div>
+  <button id="customize" type="button" data-t="customize">Customize</button>
+  <button id="light" type="button" data-t="fixLight">Fix light</button>
+  <div id="hint" role="status" hidden></div>
+  <div id="spot" hidden><i></i><div role="status"><b id="name"></b><span id="maybe"></span></div></div>
+  <div id="paused" data-t="paused">Paused · tap to resume</div>
+  <div id="panel">
+    <div id="modes"></div>
+    <label id="sens"><span data-t="strict">Strict</span><input id="tol" type="range" min="0" max="100" value="50" aria-label="Strict to broad"><span data-t="broad">Broad</span></label>
+  </div>
+  <div id="msg"><p></p><button id="retry" type="button" class="primary" data-t="retry">Try again</button></div>
+</div>
+
+<section id="home" class="screen" hidden>
+  <div class="body">
+    <h1 data-t="homeTitle">Which colors do you mix up?</h1>
+    <p data-t="homeText">Color Clues highlights them through your camera.</p>
+    <button type="button" class="big" id="goTest"><b data-t="goTest">Find my mix-ups</b><span data-t="goTestText">A tapping test, 2 to 3 minutes</span></button>
+    <button type="button" class="big" id="goPick"><b data-t="goPick">Choose colors</b><span data-t="goPickText">You already know what you need</span></button>
+  </div>
+  <div class="foot">
+    <button type="button" id="reset" class="plain" hidden data-t="reset">Back to Red and Green</button>
+    <button type="button" id="skip" class="plain" data-t="skip">Skip for now</button>
+  </div>
+</section>
+
+<section id="pick" class="screen" hidden>
+  <div class="body">
+    <h1 data-t="pickTitle">Choose your colors</h1>
+    <p data-t="pickText">Pick up to 4. Each one becomes a button.</p>
+    <div id="list"></div>
+  </div>
+  <div class="foot"><button type="button" id="pickBack" class="plain" data-t="back">Back</button><button type="button" id="done" class="primary" data-t="done">Done</button></div>
+</section>
+
+<section id="test" class="screen" hidden>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="body">
+    <h1 data-t="testTitle">Tap the tile with a different color</h1>
+    <p id="tip" role="status"></p>
+    <div id="tiles"></div>
+  </div>
+  <div class="foot"><button type="button" id="testBack" class="plain" data-t="stop">Stop</button><button type="button" id="cant" class="primary" data-t="cant">I can't tell</button></div>
+</section>
+
+<section id="reveal" class="screen" hidden>
+  <div class="body">
+    <h1 id="verdict"></h1>
+    <p id="about"></p>
+    <p id="warn"></p>
+    <button type="button" id="again" class="primary" data-t="retry">Try again</button>
+    <div id="bars">
+      <h2 data-t="barsTitle">How strong a color had to be for you to see it</h2>
+      <div><span data-t="barProtan">Red line (protan)</span><i><b id="bar-protan"></b></i></div>
+      <div><span data-t="barDeutan">Green line (deutan)</span><i><b id="bar-deutan"></b></i></div>
+      <div><span data-t="barTritan">Blue line (tritan)</span><i><b id="bar-tritan"></b></i></div>
+    </div>
+    <div id="missedBox">
+      <h2 data-t="missedTitle">What you missed</h2>
+      <p data-t="missedText">The striped tile was the different one. The camera will show you the same way.</p>
+      <div id="grids"></div>
+    </div>
+    <h2 data-t="answersTitle">Your answers</h2>
+    <p id="answers"></p>
+    <h2 data-t="buttonsTitle">Your buttons</h2>
+    <p id="yours"></p>
+    <p class="small" data-t="disclaimer">A phone can’t diagnose color blindness. An eye doctor can confirm the type.</p>
+  </div>
+  <div class="foot"><button type="button" id="change" class="plain" data-t="change">Change buttons</button>
+    <button type="button" id="use"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4zM12 8.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><span><b data-t="use">See it with the camera</b><span data-t="useText">Your colors, marked with moving stripes</span></span></button></div>
+</section>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
